@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Taste Judge 🎵</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🎵 MUSIC TASTE JUDGE</h1>
+            <p class="subtitle">Brutally Honest Music Taste Evaluation Based on Your Spotify</p>
+            
+            <% if (user) { %>
+                <div class="user-info">
+                    <p>Logged in as: <strong><%= user.display_name %></strong></p>
+                    <a href="/judge" class="btn btn-primary">Judge My Taste</a>
+                    <a href="/logout" class="btn btn-secondary">Logout</a>
+                </div>
+            <% } else { %>
+                <p class="description">
+                    We'll analyze your top 50 Spotify tracks and give you the honest truth about your music taste.
+                    Spoiler: It might hurt. 😬
+                </p>
+                <a href="/login" class="btn btn-primary">Connect Spotify & Get Judged</a>
+            <% } %>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Mainstream Analysis</h3>
+                <p>How much do you follow the Spotify algorithm?</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎤</div>
+                <h3>Artist Diversity</h3>
+                <p>Are you obsessed with one artist or exploring?</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎸</div>
+                <h3>Genre Range</h3>
+                <p>How many genres are in your collection?</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⭐</div>
+                <h3>Real Verdict</h3>
+                <p>No fake positivity. Just pure judgment.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with 🎵 | 100% Private - No data stored | Spotify API powered</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Judgment - Music Taste Judge</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="judge-header">
+            <h1>🎵 Your Music Taste Judgment</h1>
+            <p class="judge-user">Analyzing <%= user.display_name %>'s Spotify...</p>
+        </div>
+
+        <div class="score-card">
+            <div class="score-circle">
+                <div class="score-number"><%= judgment.score %></div>
+                <div class="score-label">/ 100</div>
+            </div>
+            <div class="verdict-box verdict-<%= judgment.verdict.toLowerCase().replace(/\s+/g, '-') %>">
+                <h2><%= judgment.verdict %></h2>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <div class="stat-label">Average Popularity</div>
+                    <div class="stat-value"><%= judgment.avgPopularity %>/100</div>
+                </div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">🎤</div>
+                <div class="stat-content">
+                    <div class="stat-label">Unique Artists</div>
+                    <div class="stat-value"><%= judgment.uniqueArtists %></div>
+                </div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">🔄</div>
+                <div class="stat-content">
+                    <div class="stat-label">Top Artist Max</div>
+                    <div class="stat-value"><%= judgment.maxArtistCount %> tracks</div>
+                </div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-content">
+                    <div class="stat-label">Pop Stars</div>
+                    <div class="stat-value"><%= judgment.popStarCount %> tracks</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feedback-section">
+            <div class="feedback-group positives">
+                <h3>✅ WHAT YOU GOT RIGHT</h3>
+                <ul>
+                    <% judgment.positives.forEach(positive => { %>
+                        <li><%= positive %></li>
+                    <% }); %>
+                </ul>
+            </div>
+            <div class="feedback-group negatives">
+                <h3>❌ WHAT YOU GOT WRONG</h3>
+                <ul>
+                    <% judgment.negatives.forEach(negative => { %>
+                        <li><%= negative %></li>
+                    <% }); %>
+                </ul>
+            </div>
+        </div>
+
+        <div class="top-tracks-section">
+            <h3>Your Top 10 Most Played Tracks</h3>
+            <div class="tracks-list">
+                <% topTracks.forEach((track, index) => { %>
+                    <div class="track-item">
+                        <div class="track-rank">#<%= index + 1 %></div>
+                        <div class="track-image">
+                            <% if (track.album.images[0]) { %>
+                                <img src="<%= track.album.images[0].url %>" alt="<%= track.name %>">
+                            <% } %>
+                        </div>
+                        <div class="track-info">
+                            <div class="track-name"><%= track.name %></div>
+                            <div class="track-artist">
+                                <% track.artists.forEach((artist, i) => { %>
+                                    <%= artist.name %><% if (i < track.artists.length - 1) { %>, <% } %>
+                                <% }); %>
+                            </div>
+                        </div>
+                        <div class="track-popularity">
+                            <div class="popularity-bar">
+                                <div class="popularity-fill" style="width: <%= track.popularity %>%"></div>
+                            </div>
+                            <div class="popularity-text"><%= track.popularity %>% Popular</div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="/judge" class="btn btn-primary">Re-Judge (Refresh Data)</a>
+            <a href="/logout" class="btn btn-secondary">Logout & Go Home</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>🎵 Remember: Your taste is what you like, not what others think. But we judge anyway. 😎</p>
+    </footer>
+</body>
+</html>
